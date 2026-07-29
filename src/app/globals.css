@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/*
+ * Warm kitchen palette. Deep green as the primary, turmeric amber as the
+ * accent, on a warm off-white. Chosen to look like a recipe card rather than
+ * a dashboard — this is used standing at a stove, not at a desk.
+ */
+:root {
+  --background: #faf6ef;
+  --surface: #ffffff;
+  --surface-sunken: #f3ece0;
+  --foreground: #22201c;
+  --muted: #6b6459;
+  --border: #e3d9c9;
+  --primary: #1f5136;
+  --primary-hover: #17402a;
+  --primary-fg: #f8f5ee;
+  --accent: #b4762a;
+  --accent-soft: #fdf2dd;
+  --danger: #9c3024;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #16150f;
+    --surface: #201e17;
+    --surface-sunken: #191710;
+    --foreground: #f0ebe0;
+    --muted: #a49b8b;
+    --border: #35312a;
+    --primary: #5fae83;
+    --primary-hover: #79c39a;
+    --primary-fg: #10231a;
+    --accent: #e0a557;
+    --accent-soft: #2c2417;
+    --danger: #e0796a;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Stop iOS zooming the viewport when a text field is focused. */
+input,
+textarea,
+select,
+button {
+  font-size: max(16px, 1rem);
+}
+
+@layer components {
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 120ms ease, opacity 120ms ease;
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-fg);
+  }
+
+  .btn-primary:not(:disabled):hover {
+    background: var(--primary-hover);
+  }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:not(:disabled):hover {
+    background: var(--surface-sunken);
+  }
+
+  .field {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    padding: 0.875rem 1rem;
+    color: var(--foreground);
+  }
+
+  .field:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
+}
